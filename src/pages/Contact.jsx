@@ -1,0 +1,58 @@
+import React from 'react';
+
+const Contact = () => (
+  <div className="page-enter">
+    <section className="page-hero page-hero-contact">
+      <div className="page-hero-overlay"></div>
+      <div className="container"><h1>📞 Contact Us</h1><p>We Welcome Your Visit & Support</p></div>
+    </section>
+    <section className="section">
+      <div className="container">
+        <div className="contact-grid">
+          <div className="contact-info-section">
+            <h2>Get in Touch</h2>
+            <div className="section-divider" style={{ margin: '1rem 0 2rem' }}></div>
+            <div className="contact-items">
+              <div className="contact-item">
+                <div className="contact-icon">📍</div>
+                <div><h4>Address</h4><p>Main Road, Ambarupeta, Nandigama Mandalam, Krishna District, Andhra Pradesh - 521185</p></div>
+              </div>
+              <div className="contact-item">
+                <div className="contact-icon">📞</div>
+                <div><h4>Phone</h4><p>+91 98483 80189</p></div>
+              </div>
+              <div className="contact-item">
+                <div className="contact-icon">🕉</div>
+                <div><h4>Registration</h4><p>Regd. No. 233/2006</p></div>
+              </div>
+              <div className="contact-item">
+                <div className="contact-icon">⏰</div>
+                <div><h4>Ashram Timings</h4><p>Open daily: 6:00 AM - 8:00 PM</p></div>
+              </div>
+            </div>
+          </div>
+          <div className="contact-form-section">
+            <h2>Send a Message</h2>
+            <div className="section-divider" style={{ margin: '1rem 0 2rem' }}></div>
+            <form className="contact-form" onSubmit={e => { e.preventDefault(); alert('Thank you for your message! We will get back to you soon. 🙏'); }}>
+              <input type="text" placeholder="Your Name" required />
+              <input type="email" placeholder="Email Address" required />
+              <input type="tel" placeholder="Phone Number" />
+              <select><option>General Inquiry</option><option>Donation Support</option><option>Volunteer</option><option>Visit Ashram</option><option>Annadanam Sponsorship</option></select>
+              <textarea placeholder="Your Message" rows="4" required></textarea>
+              <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>Send Message 🙏</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section className="section" style={{ padding: '0 0 4rem', background: 'var(--background-alt)' }}>
+      <div className="container">
+        <div className="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3820.0!2d80.5!3d16.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTbCsDMwJzAwLjAiTiA4MMKwMzAnMDAuMCJF!5e0!3m2!1sen!2sin!4v1" width="100%" height="450" style={{ border: 0, borderRadius: 'var(--radius-lg)' }} allowFullScreen loading="lazy" title="Ashram Location"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+);
+export default Contact;
