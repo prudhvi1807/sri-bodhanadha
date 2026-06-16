@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 const API_BASE = (window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1'))
   ? 'http://localhost:5000' 
-  : '';
+  : 'https://sri-bodhanadha.onrender.com';
 
 const Donations = () => {
   const navigate = useNavigate();
