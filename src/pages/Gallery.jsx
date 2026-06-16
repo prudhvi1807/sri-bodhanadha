@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 
 const categories = ['All', 'Annadanam', 'Seva', 'Pujas', 'Guru', 'Ashram', 'Events'];
 
@@ -225,14 +226,15 @@ const Gallery = () => {
           )}
         </div>
       </section>
-      {lightbox && (
+      {lightbox && createPortal(
         <div className="lightbox-overlay" onClick={() => setLightbox(null)}>
           <div className="lightbox-content" onClick={e => e.stopPropagation()}>
             <button className="lightbox-close" onClick={() => setLightbox(null)}>✕</button>
             <img src={lightbox.src} alt={lightbox.title} />
             <div className="lightbox-info"><h3>{lightbox.title}</h3><span>{lightbox.cat}</span></div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

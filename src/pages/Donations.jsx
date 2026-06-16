@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 
 const API_BASE = (window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1'))
@@ -328,7 +329,7 @@ const Donations = () => {
       </section>
 
       {/* Donation Form Modal */}
-      {isModalOpen && selectedPlan && (
+      {isModalOpen && selectedPlan && createPortal(
         <div className="payment-modal-overlay">
           <div className="payment-modal">
             <button className="payment-modal-close" onClick={handleCloseModal} aria-label="Close modal">×</button>
@@ -403,7 +404,8 @@ const Donations = () => {
               </form>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
