@@ -16,6 +16,8 @@ const Gallery = lazy(() => import('./pages/Gallery'));
 const Donations = lazy(() => import('./pages/Donations'));
 const GuruParampara = lazy(() => import('./pages/GuruParampara'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Books = lazy(() => import('./pages/Books'));
+const ThankYou = lazy(() => import('./pages/ThankYou'));
 
 const Loading = () => (
   <div className="loading-screen">
@@ -41,8 +43,11 @@ function App() {
               <Route path="/events" element={<Events />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/donations" element={<Donations />} />
+              <Route path="/donate" element={<Donations />} />
               <Route path="/guru-parampara" element={<GuruParampara />} />
+              <Route path="/books" element={<Books />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/thank-you" element={<ThankYou />} />
             </Routes>
           </Suspense>
         </main>

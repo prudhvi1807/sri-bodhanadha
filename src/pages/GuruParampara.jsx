@@ -5,7 +5,8 @@ const GuruParampara = () => (
   <div className="page-enter">
     <section className="page-hero page-hero-guru">
       <div className="page-hero-overlay"></div>
-      <div className="container"><h1>🙏 Guru Parampara</h1><p>The Divine Spiritual Lineage</p></div>
+      <div className="container"><h1>🙏 Guru
+        Sri Sadguru Bodhananda</h1><p>The Divine Spiritual Lineage</p></div>
     </section>
     <section className="section">
       <div className="container">

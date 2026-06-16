@@ -23,6 +23,7 @@ const Navbar = () => {
     { path: '/guru-parampara', label: 'Guru' },
     { path: '/gallery', label: 'Gallery' },
     { path: '/events', label: 'Events' },
+    { path: '/books', label: 'Books' },
     { path: '/contact', label: 'Contact' },
   ];
 
@@ -32,8 +33,7 @@ const Navbar = () => {
         <Link to="/" className="logo">
           <div className="logo-icon">🕉</div>
           <div className="logo-text">
-            <span className="logo-telugu">పరమార్థ సాధన</span>
-            <span className="logo-english">Bodhananda Trust</span>
+            <span className="logo-telugu">పరమార్ధ సాధన శ్రీ బోధానంద ఆశ్రమము</span>
           </div>
         </Link>
 

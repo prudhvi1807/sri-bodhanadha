@@ -40,7 +40,7 @@ const Footer = () => {
             <h4 className="footer-title">Contact Us</h4>
             <ul className="footer-links footer-contact-list">
               <li>📍 Main Road, Ambarupeta, Nandigama Mandalam, Krishna District, Andhra Pradesh - 521185</li>
-              <li>📞 +91 98483 80189</li>
+              <li>📞 +91 93912 64337</li>
               <li>🕉 Regd. No. 233/2006</li>
             </ul>
             <div className="footer-trust-badge">

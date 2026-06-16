@@ -1,0 +1,19 @@
+{
+  "name": "lord-venkatesha-server",
+  "version": "1.0.0",
+  "description": "Secure backend for Lord Venkatesha Trust donations",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "firebase": "^10.8.0",
+    "razorpay": "^2.9.2"
+  }
+}

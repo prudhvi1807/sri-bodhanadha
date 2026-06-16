@@ -5,7 +5,7 @@ const Hero = () => {
     <section className="hero">
       <div className="container hero-container animate-fade-in">
         <div className="hero-content">
-          <h1 className="hero-title">శ్రీ సద్గురు బోధనంద స్వామి ఆశ్రమ్ ట్రస్ట్</h1>
+          <h1 className="hero-title">SRI SADGURU BODHANANDA SWAMY ASHRAM TRUST</h1>
           <p className="hero-subtitle">Sri Sadguru Bodhananda Swami Ashram Trust - A spiritual sanctuary in Ambarupeta, finding peace on the path of practice.</p>
           <div className="flex gap-4 mt-4 hero-buttons">
             <a href="#donate" className="btn btn-primary">Donate Now</a>

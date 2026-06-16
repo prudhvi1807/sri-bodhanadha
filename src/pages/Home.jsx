@@ -10,15 +10,15 @@ const Home = () => {
         <div className="container hero-container">
           <div className="hero-content animate-fade-in">
             <div className="hero-badge">🙏 Sri Sadguru Bodhananda Swami Charitable Trust</div>
-            <h1 className="hero-title">శ్రీ సద్గురు బోధనంద స్వామి ఆశ్రమ్ ట్రస్ట్</h1>
-            <p className="hero-subtitle">A spiritual sanctuary in Ambarupeta, dedicated to Annadanam, Seva, and the path of divine practice since 2006.</p>
+            <h1 className="hero-title">Sri Sadguru Bodhananda Swamy Charitable Trust</h1>
+            <p className="hero-subtitle">A spiritual sanctuary in Ambarupeta, dedicated to Annadanam, Seva, and the path of divine practice since 2004.</p>
             <div className="hero-stats">
               <div className="hero-stat">
-                <span className="hero-stat-number">18+</span>
+                <span className="hero-stat-number">21+</span>
                 <span className="hero-stat-label">Years of Service</span>
               </div>
               <div className="hero-stat">
-                <span className="hero-stat-number">1L+</span>
+                <span className="hero-stat-number">5L+</span>
                 <span className="hero-stat-label">Meals Served</span>
               </div>
               <div className="hero-stat">
@@ -38,6 +38,24 @@ const Home = () => {
               className="hero-foreground-img"
               loading="lazy"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* 12A Registration Compliance Section */}
+      <section className="compliance-section">
+        <div className="container">
+          <div className="compliance-badge animate-fade-in">
+            <span className="compliance-icon">✓</span>
+            <div className="compliance-info">
+              <span className="compliance-title">12A Registered Charitable Trust</span>
+              <span className="compliance-subtitle">
+                12A Registration Number: <strong>AAKTS9524M24HY01</strong>
+              </span>
+              <span className="compliance-law">
+                Registered under Section 12AB(1)(b) of the Income Tax Act, 1961.
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -137,7 +155,7 @@ const Home = () => {
               </p>
               <div className="annadanam-stats">
                 <div className="annadanam-stat">
-                  <span className="stat-num">500+</span>
+                  <span className="stat-num">300+</span>
                   <span>Daily Meals</span>
                 </div>
                 <div className="annadanam-stat">
