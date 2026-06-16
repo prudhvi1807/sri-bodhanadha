@@ -38,13 +38,9 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const { initializeApp } = require('firebase/app');
-const { getFirestore, collection, addDoc, doc, setDoc } = require('firebase/firestore');
-const { getStorage, ref, uploadBytes } = require('firebase/storage');
 const { getDatabase, ref: dbRef, push, set: dbSet } = require('firebase/database');
 
 const firebaseApp = initializeApp(firebaseConfig);
-const db = getFirestore(firebaseApp);
-const storage = getStorage(firebaseApp);
 const rtdb = getDatabase(firebaseApp);
 
 // Initialize Razorpay
@@ -54,42 +50,7 @@ const razorpay = new Razorpay({
   key_secret: process.env.RAZORPAY_SECRET_KEY
 });
 
-// Prepare Collections and Storage Folders
-async function initializeFirebaseResources() {
-  console.log("Preparing Firebase collections & Storage folders...");
 
-  // 1. Prepare Firestore Collections (Non-blocking)
-  const collectionsToPrepare = ['donations', 'gallery', 'events', 'testimonials', 'admins'];
-  collectionsToPrepare.forEach(async (colName) => {
-    try {
-      const placeholderDoc = doc(db, colName, 'placeholder');
-      await setDoc(placeholderDoc, {
-        description: `This is an initialized collection for ${colName}.`,
-        createdAt: new Date().toISOString(),
-        isPlaceholder: true
-      });
-      console.log(`Initialized Firestore collection: ${colName}`);
-    } catch (error) {
-      console.error(`Firestore collection initialization failed for ${colName}:`, error.message);
-    }
-  });
-
-  // 2. Prepare Storage Folders by creating a placeholder file (Non-blocking)
-  const folders = ['gallery', 'annadanam', 'events', 'guru-photos', 'receipts'];
-  folders.forEach(async (folder) => {
-    try {
-      const placeholderRef = ref(storage, `${folder}/placeholder.txt`);
-      const buffer = Buffer.from(`Initialized folder: ${folder}`);
-      await uploadBytes(placeholderRef, buffer, { contentType: 'text/plain' });
-      console.log(`Initialized Storage folder: ${folder}`);
-    } catch (error) {
-      console.error(`Storage folder initialization failed for ${folder}:`, error.message);
-    }
-  });
-}
-
-// Call on startup
-initializeFirebaseResources().catch(console.error);
 
 // 1. Endpoint to create a Razorpay Order
 app.post('/api/payment/order', async (req, res) => {
@@ -169,36 +130,20 @@ app.post('/api/payment/verify', async (req, res) => {
     // Payment Success
     console.log('Payment Success');
 
-    // Firebase Save Started
-    console.log('Firebase Save Started');
-    let docRef = null;
-    let firestoreSaved = false;
+    // Firebase Save Started (Realtime Database Only)
+    console.log('Firebase Save Started (Realtime Database)');
+    let donationId = 'offline_fallback';
     let rtdbSaved = false;
 
-    // 1. Save to Firestore
-    try {
-      docRef = await runWithTimeout(addDoc(collection(db, 'donations'), donationData), 4000);
-      console.log('Firebase Save Success (Firestore) ID:', docRef.id);
-      firestoreSaved = true;
-    } catch (dbError) {
-      console.error('Firebase Save Failed (Firestore):', dbError.message);
-    }
-
-    // 2. Save to Realtime Database
     try {
       const donationsRef = dbRef(rtdb, 'donations');
       const newDonationRef = push(donationsRef);
       await runWithTimeout(dbSet(newDonationRef, donationData), 4000);
       console.log('Firebase Save Success (Realtime Database)');
+      donationId = newDonationRef.key;
       rtdbSaved = true;
     } catch (dbError) {
       console.error('Firebase Save Failed (Realtime Database):', dbError.message);
-    }
-
-    if (firestoreSaved || rtdbSaved) {
-      console.log('Firebase Save Success');
-    } else {
-      console.log('Firebase Save Failed');
     }
 
     // Send WhatsApp notification to Trust
@@ -209,8 +154,8 @@ app.post('/api/payment/verify', async (req, res) => {
     }
 
     res.json({
-      success: true,
-      donationId: docRef ? docRef.id : 'offline_fallback',
+      success: rtdbSaved,
+      donationId: donationId,
       receiptNumber: `REC-${razorpay_payment_id.slice(-6).toUpperCase()}`
     });
 
