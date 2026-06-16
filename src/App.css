@@ -345,13 +345,45 @@
 .payment-modal {
   background: white;
   border-radius: var(--radius-xl);
-  max-width: 500px;
-  width: 100%;
+  width: 90vw;
+  max-width: 1200px;
+  height: auto;
+  max-height: 90vh;
+  overflow-y: auto;
   box-shadow: var(--shadow-xl);
   border: 1px solid var(--border);
   padding: 2.5rem;
   position: relative;
   animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.payment-modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+@media (max-width: 768px) {
+  .payment-modal-overlay {
+    padding: 0;
+  }
+  .payment-modal {
+    width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    padding: 2.5rem 1.5rem 1.5rem;
+    overflow-y: auto;
+  }
+  .payment-modal-body {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .payment-modal-close {
+    top: 0.75rem;
+    right: 1rem;
+  }
 }
 @keyframes scaleIn {
   from { transform: scale(0.9); opacity: 0; }

@@ -40,10 +40,27 @@ const Donations = () => {
   const [address, setAddress] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Prevent background scrolling while modal is open
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isModalOpen]);
+
   // Handlers
   const handlePlanSelect = (plan) => {
     setSelectedPlan(plan);
     setIsModalOpen(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      const modalEl = document.querySelector('.payment-modal');
+      if (modalEl) modalEl.scrollTop = 0;
+    }, 50);
   };
 
   const handleCustomSponsor = () => {
@@ -64,6 +81,11 @@ const Donations = () => {
       emoji: '🙏'
     });
     setIsModalOpen(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      const modalEl = document.querySelector('.payment-modal');
+      if (modalEl) modalEl.scrollTop = 0;
+    }, 50);
   };
 
   const handleCloseModal = () => {
@@ -315,69 +337,71 @@ const Donations = () => {
               <p>Please enter your details to complete your sponsorship</p>
             </div>
 
-            <div className="payment-summary">
-              <div className="summary-row">
-                <span>Purpose:</span>
-                <span style={{ fontWeight: '600', color: 'var(--secondary)' }}>Annadanam</span>
+            <div className="payment-modal-body">
+              <div className="payment-summary">
+                <div className="summary-row">
+                  <span>Purpose:</span>
+                  <span style={{ fontWeight: '600', color: 'var(--secondary)' }}>Annadanam</span>
+                </div>
+                <div className="summary-row">
+                  <span>Selected Plan:</span>
+                  <span style={{ fontWeight: '600', color: 'var(--secondary)' }}>{selectedPlan.title}</span>
+                </div>
+                <div className="summary-row">
+                  <span>Amount:</span>
+                  <span className="summary-amount">₹{selectedPlan.amount.toLocaleString('en-IN')}</span>
+                </div>
               </div>
-              <div className="summary-row">
-                <span>Selected Plan:</span>
-                <span style={{ fontWeight: '600', color: 'var(--secondary)' }}>{selectedPlan.title}</span>
-              </div>
-              <div className="summary-row">
-                <span>Amount:</span>
-                <span className="summary-amount">₹{selectedPlan.amount.toLocaleString('en-IN')}</span>
-              </div>
+
+              <form className="contact-form" onSubmit={handleProceedToPayment} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                  <label style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-muted)' }}>Full Name <span style={{ color: 'red' }}>*</span></label>
+                  <input
+                    type="text"
+                    placeholder="Enter Full Name"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    style={{ width: '100%' }}
+                  />
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                  <label style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-muted)' }}>Mobile Number <span style={{ color: 'red' }}>*</span></label>
+                  <input
+                    type="tel"
+                    placeholder="Enter 10-Digit Mobile Number"
+                    required
+                    pattern="[0-9]{10}"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    style={{ width: '100%' }}
+                  />
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                  <label style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-muted)' }}>Address <span style={{ color: 'red' }}>*</span></label>
+                  <textarea
+                    placeholder="Enter Your Address"
+                    required
+                    rows="3"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    style={{ width: '100%' }}
+                  />
+                </div>
+
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn btn-primary"
+                  style={{ width: '100%', marginTop: '1rem' }}
+                >
+                  {loading ? 'Processing...' : `Proceed To Payment ₹${selectedPlan.amount.toLocaleString('en-IN')}`}
+                </button>
+              </form>
             </div>
-
-            <form className="contact-form" onSubmit={handleProceedToPayment} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                <label style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-muted)' }}>Full Name <span style={{ color: 'red' }}>*</span></label>
-                <input
-                  type="text"
-                  placeholder="Enter Full Name"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  style={{ width: '100%' }}
-                />
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                <label style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-muted)' }}>Mobile Number <span style={{ color: 'red' }}>*</span></label>
-                <input
-                  type="tel"
-                  placeholder="Enter 10-Digit Mobile Number"
-                  required
-                  pattern="[0-9]{10}"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  style={{ width: '100%' }}
-                />
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                <label style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-muted)' }}>Address <span style={{ color: 'red' }}>*</span></label>
-                <textarea
-                  placeholder="Enter Your Address"
-                  required
-                  rows="3"
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  style={{ width: '100%' }}
-                />
-              </div>
-
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="btn btn-primary"
-                style={{ width: '100%', marginTop: '1rem' }}
-              >
-                {loading ? 'Processing...' : `Proceed To Payment ₹${selectedPlan.amount.toLocaleString('en-IN')}`}
-              </button>
-            </form>
           </div>
         </div>
       )}
