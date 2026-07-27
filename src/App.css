@@ -1,7 +1,9 @@
 /* ===== LOADING ===== */
 .loading-screen { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh; }
 .loading-om { font-size:3rem; animation:pulse 1.5s infinite; }
-.main-content { min-height:100vh; padding-top:80px; }
+.app-container { width: 100%; max-width: 100vw; overflow-x: hidden; }
+.main-content { min-height:100vh; padding-top:80px; width: 100%; overflow-x: hidden; }
+
 
 /* ===== NAVBAR ===== */
 .navbar { position:fixed; top:0; left:0; right:0; height:80px; background:rgba(255,255,255,0.95); backdrop-filter:blur(12px); z-index:1000; transition:all 0.3s; }
@@ -1233,4 +1235,387 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== EVENT POSTER CARDS & LIGHTBOX MODAL ===== */
+
+.upcoming-events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.event-poster-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
+}
+
+.event-poster-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--primary);
+}
+
+.poster-img-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #1e1e2d;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-img-container .event-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  margin-bottom: 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+.event-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.event-poster-card:hover .event-poster-img {
+  transform: scale(1.06);
+}
+
+.poster-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 58, 138, 0.75);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.event-poster-card:hover .poster-hover-overlay {
+  opacity: 1;
+}
+
+.poster-hover-overlay span {
+  color: white;
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  padding: 0.55rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  background: rgba(249, 115, 22, 0.8);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transform: translateY(10px);
+  transition: transform 0.3s ease;
+}
+
+.event-poster-card:hover .poster-hover-overlay span {
+  transform: translateY(0);
+}
+
+.event-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.event-card-body h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.event-card-body .event-date {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 0.75rem;
+}
+
+.event-card-body p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+/* Event Lightbox Modal */
+
+.event-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(10, 15, 30, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow: hidden;
+  animation: modalFadeIn 0.3s ease forwards;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.event-modal-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-modal-content {
+  background: white;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  width: 100%;
+  max-width: 850px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  animation: modalZoomIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.event-modal-fade {
+  opacity: 0.3;
+  transform: scale(0.98);
+}
+
+@keyframes modalZoomIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+
+}
+
+.event-modal-img-container {
+  background: #0d0f17;
+  width: 100%;
+  height: 62vh;
+  max-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.event-modal-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.event-modal-info {
+  padding: 1.25rem 1.75rem 1.5rem;
+  background: white;
+  border-top: 1px solid var(--border);
+}
+
+.event-modal-header-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.event-modal-badge {
+  background: var(--primary);
+  color: white;
+  padding: 0.2rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.event-modal-counter {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--background-alt);
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+}
+
+.event-modal-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.event-modal-date {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.event-modal-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* Lightbox Nav Buttons */
+
+.event-modal-close-btn {
+  position: absolute;
+  top: -3rem;
+  right: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  z-index: 10002;
+  backdrop-filter: blur(4px);
+}
+
+.event-modal-close-btn:hover {
+  background: rgba(239, 68, 68, 0.9);
+  border-color: transparent;
+  transform: scale(1.1);
+}
+
+.event-modal-nav-btn {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  z-index: 10001;
+  backdrop-filter: blur(6px);
+  line-height: 1;
+}
+
+.event-modal-prev-btn {
+  left: -3.5rem;
+}
+
+.event-modal-next-btn {
+  right: -3.5rem;
+}
+
+.event-modal-nav-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 1024px) {
+  .event-modal-prev-btn {
+    left: 0.75rem;
+    top: 35%;
+  }
+  .event-modal-next-btn {
+    right: 0.75rem;
+    top: 35%;
+  }
+}
+
+@media (max-width: 968px) {
+  .upcoming-events-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .upcoming-events-grid {
+    grid-template-columns: 1fr;
+  }
+  .event-modal-overlay {
+    padding: 0.75rem;
+  }
+  .event-modal-close-btn {
+    top: 0.75rem;
+    right: 0.75rem;
+    background: rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .event-modal-img-container {
+    height: 50vh;
+  }
+  .event-modal-info {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  .event-modal-title {
+    font-size: 1.1rem;
+  }
+  .event-modal-nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.6rem;
+  }
+  .event-modal-prev-btn {
+    left: 0.5rem;
+  }
+  .event-modal-next-btn {
+    right: 0.5rem;
+  }
+}
+
 

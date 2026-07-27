@@ -1,7 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { eventsData } from '../data/eventsData';
+import EventCard from '../components/EventCard';
+import EventModal from '../components/EventModal';
+
 
 const Home = () => {
+  const [selectedEventIndex, setSelectedEventIndex] = useState(0);
+
+
   return (
     <div className="page-enter">
       {/* Hero Section */}
@@ -134,6 +141,33 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Upcoming Events Section */}
+      <section className="section upcoming-events-section" style={{ background: 'var(--background-warm)' }}>
+        <div className="container">
+          <div className="om-decoration">🕉</div>
+          <h2 className="section-title">Upcoming Events</h2>
+          <div className="section-divider"></div>
+          <p className="section-subtitle">Sacred Celebrations & Mahavratamu Programs</p>
+
+          <div className="events-grid upcoming-events-grid">
+            {eventsData.map((event, index) => (
+              <EventCard
+                key={event.id}
+                event={event}
+                onClick={() => setSelectedEventIndex(index)}
+              />
+            ))}
+          </div>
+
+
+          <div className="text-center mt-4" style={{ marginTop: '2.5rem' }}>
+            <Link to="/events" className="btn btn-primary">
+              View All Events →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Annadanam Highlight */}
       <section className="section annadanam-highlight">
         <div className="container">
@@ -229,6 +263,16 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Event Modal Lightbox */}
+      {selectedEventIndex !== null && (
+        <EventModal
+          events={eventsData}
+          currentIndex={selectedEventIndex}
+          onClose={() => setSelectedEventIndex(null)}
+          onSelectIndex={(index) => setSelectedEventIndex(index)}
+        />
+      )}
     </div>
   );
 };

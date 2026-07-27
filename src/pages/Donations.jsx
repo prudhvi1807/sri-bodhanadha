@@ -41,17 +41,26 @@ const Donations = () => {
   const [address, setAddress] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Prevent background scrolling while modal is open
+  // Prevent background scrolling while modal is open & handle Escape key
   useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && isModalOpen) {
+        handleCloseModal();
+      }
+    };
+
     if (isModalOpen) {
       document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = '';
     }
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isModalOpen]);
+
 
   // Handlers
   const handlePlanSelect = (plan) => {
@@ -330,9 +339,10 @@ const Donations = () => {
 
       {/* Donation Form Modal */}
       {isModalOpen && selectedPlan && createPortal(
-        <div className="payment-modal-overlay">
-          <div className="payment-modal">
+        <div className="payment-modal-overlay" onClick={handleCloseModal} role="dialog" aria-modal="true">
+          <div className="payment-modal" onClick={(e) => e.stopPropagation()}>
             <button className="payment-modal-close" onClick={handleCloseModal} aria-label="Close modal">×</button>
+
             <div className="payment-modal-header">
               <h3>Sponsor Details</h3>
               <p>Please enter your details to complete your sponsorship</p>
